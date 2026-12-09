@@ -88,6 +88,9 @@ timestamps and statuses are never rewritten.
 separate entity-original-to-replacement table for local use only: never share it with
 the sanitized report. Review the output before sharing; pseudonymisation is best-effort.
 Replacement counts and written paths appear on stderr.
+The entity and URL patterns are anchored at token starts, so sanitizing runs in linear time on very long
+values (hundreds of KB without separators); the output is unchanged, checked against 1.9.8 on a frozen
+corpus (`tests/fixtures/sanitize_corpus.json.gz`, rebuilt only by `make_sanitize_corpus.py`) (1.9.9).
 
 Keyword probes expose the most frequent determined category; RCE > file access > SQLi > XSS breaks ties only. Catalogue families require support from at least 5% of determined members (each member counts once per family); minority matches below that threshold neither list a family nor enable path promotion. Plain path probes require substantial file-access support and always promote only to `file_access`, never RCE. Simple alphanumeric identifiers separated by `/`, `-`, `_`, `.`, or `:` do not trigger the unmatched suspicious-syntax heuristic; keyword and catalogue checks still apply.
 Promoted members retain `own_category`. Units expose `effective_category` without changing rule-based
